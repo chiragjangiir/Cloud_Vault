@@ -95,6 +95,29 @@ BASE_URL=http://localhost:8080 bash scripts/e2e.sh
 The suite is **rerunnable**: it resets its own fixtures (test users,
 rate-limit windows) before running and never weakens an assertion.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  Client["Browser / REST Client"] --> Security["Spring Security + Rate Limiter"]
+  Security --> Web["Thymeleaf UI (/app, /admin) & REST API (/api/v1)"]
+  Web --> Services["Quota, Storage, Sharing, Migration & Job Services"]
+  Services --> PG["PostgreSQL + Flyway"]
+  Services --> FS["Storage Pools (STORAGE_ROOT, SHA-256 verified)"]
+```
+
+## Health & API exploration
+
+```bash
+# Public health check
+curl -fsS http://localhost:8080/actuator/health
+
+# Interactive OpenAPI docs (admin session required)
+# http://localhost:8080/swagger-ui.html
+```
+
+See [docs/API.md](docs/API.md) for the full `/api/v1/...` endpoint reference.
+
 ## Repository layout
 
 ```
