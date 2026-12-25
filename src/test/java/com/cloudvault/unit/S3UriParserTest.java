@@ -15,5 +15,7 @@ public class S3UriParserTest {
     @Test
     void testInvalidS3UriThrows() {
         assertThrows(IllegalArgumentException.class, () -> S3UriParser.parse("https://example.com/file"));
+        assertThrows(IllegalArgumentException.class, () -> S3UriParser.parse("s3://my-bucket/"));
+        assertThrows(IllegalArgumentException.class, () -> S3UriParser.parse("s3://InvalidBucket/file.txt"));
     }
 }

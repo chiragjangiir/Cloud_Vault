@@ -22,6 +22,12 @@ public class S3UriParser {
         }
         String bucket = stripped.substring(0, slash);
         String key = stripped.substring(slash + 1);
+        if (!BucketNameValidator.isValid(bucket)) {
+            throw new IllegalArgumentException("Invalid S3 bucket name: " + bucket);
+        }
+        if (key.isEmpty()) {
+            throw new IllegalArgumentException("S3 URI missing object key: " + uri);
+        }
         return new S3Location(bucket, key);
     }
 }
