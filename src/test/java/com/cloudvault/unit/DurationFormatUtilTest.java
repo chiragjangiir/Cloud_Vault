@@ -13,5 +13,7 @@ class DurationFormatUtilTest {
         assertEquals("2m", DurationFormatUtil.formatDuration(Duration.ofSeconds(120)));
         assertEquals("2m 15s", DurationFormatUtil.formatDuration(Duration.ofSeconds(135)));
         assertEquals("1h 30m", DurationFormatUtil.formatDuration(Duration.ofMinutes(90)));
+        assertEquals("250ms", DurationFormatUtil.formatDuration(Duration.ofMillis(250)));
+        assertEquals("2d 3h", DurationFormatUtil.formatDuration(Duration.ofHours(51)));
     }
 }
