@@ -9,6 +9,7 @@ class SecureCompareUtilTest {
     void testConstantTimeEquals() {
         assertTrue(SecureCompareUtil.constantTimeEquals("token123", "token123"));
         assertFalse(SecureCompareUtil.constantTimeEquals("token123", "wrongtoken"));
+        assertTrue(SecureCompareUtil.constantTimeEquals("café-σ", "café-σ"));
         assertTrue(SecureCompareUtil.constantTimeEquals(null, null));
         assertFalse(SecureCompareUtil.constantTimeEquals("a", null));
     }
