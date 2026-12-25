@@ -18,6 +18,12 @@ public final class BucketNameValidator {
         if (name.contains("..") || name.contains(".-") || name.contains("-.")) {
             return false;
         }
+        if (name.startsWith("xn--") || name.startsWith("sthree-") || name.startsWith("amzn-s3-demo-")) {
+            return false;
+        }
+        if (name.endsWith("-s3alias") || name.endsWith("--ol-s3") || name.endsWith(".mrap") || name.endsWith("--x-s3")) {
+            return false;
+        }
         if (IP_PATTERN.matcher(name).matches()) {
             return false;
         }
